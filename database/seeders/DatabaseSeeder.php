@@ -18,13 +18,7 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        $roles = ['admin', 'editor', 'user'];
-
-        foreach ($roles as $role) {
-            DB::table('roles')->updateOrInsert(
-                ['name' => $role],
-                ['created_at' => now(), 'updated_at' => now()]
-            );
-        }
+        // 
+        $this->call(QuestionnaireSeeder::class);
     }
 }
